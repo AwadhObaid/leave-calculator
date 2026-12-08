@@ -15,10 +15,10 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f0f4f8;--card:#fff;--ink:#1b2733;--muted:#5d6b7a;--brand:#0b5394;--on-brand:#fff;--line:#d0d9e6;--soft:#eef3fb;--leave:#fff;--rest:#e8f5e9;--off:#fff4d6;--danger:#fde8e8;--err:#b3261e;
+:root{--bg:#f0f4f8;--card:#fff;--ink:#1b2733;--muted:#5d6b7a;--brand:#0b5394;--on-brand:#fff;--line:#d0d9e6;--soft:#eef3fb;--leave:#fff;--rest:#e8f5e9;--off:#fff4d6;--danger:#fde8e8;--unp:#fde8f1;--err:#b3261e;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1720;--card:#18222e;--ink:#e6edf5;--muted:#9fb0c1;--brand:#6fb1ee;--on-brand:#06223b;--line:#2c3b4c;--soft:#223245;--leave:#18222e;--rest:#17331f;--off:#3a3216;--danger:#3d2224;--err:#ff8a80}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--card:#18222e;--ink:#e6edf5;--muted:#9fb0c1;--brand:#6fb1ee;--on-brand:#06223b;--line:#2c3b4c;--soft:#223245;--leave:#18222e;--rest:#17331f;--off:#3a3216;--danger:#3d2224;--err:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1720;--card:#18222e;--ink:#e6edf5;--muted:#9fb0c1;--brand:#6fb1ee;--on-brand:#06223b;--line:#2c3b4c;--soft:#223245;--leave:#18222e;--rest:#17331f;--off:#3a3216;--danger:#3d2224;--unp:#3a2230;--err:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--card:#18222e;--ink:#e6edf5;--muted:#9fb0c1;--brand:#6fb1ee;--on-brand:#06223b;--line:#2c3b4c;--soft:#223245;--leave:#18222e;--rest:#17331f;--off:#3a3216;--danger:#3d2224;--unp:#3a2230;--err:#ff8a80}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;padding:12px;max-width:640px;margin-inline:auto;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.5}
@@ -52,7 +52,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{background:var(--brand);color:var(--on-brand);padding:8px}
 td{padding:7px;border-bottom:1px solid var(--line);text-align:center}
-tr.leave{background:var(--leave)}tr.rest{background:var(--rest)}tr.off{background:var(--off)}
+tr.leave{background:var(--leave)}tr.rest{background:var(--rest)}tr.off{background:var(--off)}tr.unpaid{background:var(--unp)}
 tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 2px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);margin-inline-end:5px;vertical-align:-1px}
@@ -62,11 +62,12 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
 #toast.on{opacity:1}
 .auto{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.auto .check{margin:8px 0}
 .credit{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.unpinfo{background:var(--unp);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .note{font-size:13px;color:var(--muted);margin:8px 2px 0}
 #printHead{display:none}
 @page{size:A4;margin:12mm 10mm}
 @media print{
- :root:root:root{color-scheme:light;padding:0;--bg:#fff;--card:#fff;--ink:#111;--muted:#444;--brand:#0b5394;--on-brand:#fff;--line:#cfd8e3;--soft:#eef3fb;--leave:#fff;--rest:#e8f5e9;--off:#fff4d6}
+ :root:root:root{color-scheme:light;padding:0;--bg:#fff;--card:#fff;--ink:#111;--muted:#444;--brand:#0b5394;--on-brand:#fff;--line:#cfd8e3;--soft:#eef3fb;--leave:#fff;--rest:#e8f5e9;--off:#fff4d6;--unp:#fde8f1}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  html,body{background:#fff!important;color:#111}
  body{max-width:none;padding:0;font-size:11px}
@@ -86,6 +87,7 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
  thead{display:table-header-group}tr{break-inside:avoid}
  tr.last td{border-bottom:2px solid var(--brand)}
  .legend{margin:8px 0 0;font-size:10.5px;break-inside:avoid}
+ .unpinfo{break-inside:avoid;border:1px solid var(--line);margin:0 0 6px;padding:5px 8px;font-size:11px}
  .credit{margin:10px 0 0;padding-top:6px;font-size:11px;break-inside:avoid}
 }
 </style>
@@ -115,6 +117,14 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
    <select id="satMode"><option value="rest">راحة</option><option value="work">عمل (يُحسب من الرصيد)</option></select>
   </div>
  </div>
+ <label for="unpaid" style="margin-top:14px">إجازة بدون راتب بعد انتهاء الرصيد (أيام)</label>
+ <div class="stepper">
+  <button class="btn btn-s" type="button" id="um" aria-label="إنقاص أيام بدون راتب">−</button>
+  <input type="number" id="unpaid" inputmode="numeric" min="0" max="60" value="0">
+  <button class="btn btn-s" type="button" id="up" aria-label="زيادة أيام بدون راتب">+</button>
+ </div>
+ <p class="note" id="unpNote" style="margin:6px 2px 0">اتركها 0 إذا لا يوجد طلب. الحد المعتاد 15 يومًا في السنة وبموافقة الوزير، وتبدأ بعد آخر يوم من الرصيد مباشرة ولا يُصرف عنها راتب.</p>
+ <p class="note" id="unpWarn" hidden style="margin:6px 2px 0;color:var(--err);font-weight:700">⚠️ المدة تتجاوز الحد المعتاد (15 يومًا في السنة). تأكد من موافقة الجهة المختصة.</p>
  <label class="check"><input type="checkbox" id="fri" checked> الجمعة عطلة أسبوعية</label>
  <label class="check"><input type="checkbox" id="shift" checked> تعويض العطلة الرسمية التي توافق الجمعة أو السبت بأول يوم عمل بعدها (الأحد، وليس السبت)</label>
  <p class="note">التعويض يتبع قرار مجلس الوزراء وديوان الخدمة المدنية في كل مرة، فإن اختلف القرار عن هذا الحساب ألغِ التحديد وأضف اليوم يدويًا من العطل الإضافية.</p>
@@ -145,6 +155,7 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
  <div class="sum" id="summary"></div>
  <div class="chips" id="breakdown"></div>
  <div class="chips" id="holsIn"></div>
+ <div class="unpinfo" id="unpInfo" hidden></div>
  <div class="card" style="padding:8px">
   <div class="tw">
    <table>
@@ -152,7 +163,7 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
     <tbody id="tbody"></tbody>
    </table>
   </div>
-  <div class="legend"><span><i style="background:var(--leave)"></i>إجازة محسوبة</span><span><i style="background:var(--rest)"></i>راحة أسبوعية</span><span><i style="background:var(--off)"></i>عطلة رسمية</span></div>
+  <div class="legend"><span><i style="background:var(--leave)"></i>إجازة محسوبة</span><span><i style="background:var(--unp)"></i>بدون راتب</span><span><i style="background:var(--rest)"></i>راحة أسبوعية</span><span><i style="background:var(--off)"></i>عطلة رسمية</span></div>
   <div class="actions">
    <button class="btn btn-p" type="button" id="pdf">📄 حفظ PDF</button>
    <button class="btn btn-p" type="button" id="csv">📥 تصدير Excel</button>
@@ -210,7 +221,7 @@ let hols=defHols(), recs=[], info=null;
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify({s:$('startDate').value,b:$('balance').value,sat:$('satMode').value,fri:$('fri').checked,h:hols,a:auto,e4:$('eid4').checked,sh:$('shift').checked}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({s:$('startDate').value,b:$('balance').value,sat:$('satMode').value,fri:$('fri').checked,h:hols,a:auto,e4:$('eid4').checked,sh:$('shift').checked,u:$('unpaid').value}))}catch(e){}}
 function load(){try{
  const o=JSON.parse(localStorage.getItem(KEY)||'null'); if(!o)return;
  if(parse(o.s))$('startDate').value=o.s;
@@ -219,6 +230,7 @@ function load(){try{
  $('fri').checked=o.fri!==false;
  $('eid4').checked=!!o.e4;
  $('shift').checked=o.sh!==false;
+ if(o.u!==undefined)$('unpaid').value=o.u;
  if(o.a&&typeof o.a==='object')AUTO.forEach(x=>{if(typeof o.a[x.id]==='boolean')auto[x.id]=o.a[x.id]});
  if(Array.isArray(o.h))hols=o.h.filter(h=>h&&typeof h.d==='string'&&typeof h.n==='string');
 }catch(e){}}
@@ -234,10 +246,10 @@ function renderHols(sort){
 
 function calc(){
  save();
- const start=parse($('startDate').value), bal=parseInt($('balance').value,10);
+ const start=parse($('startDate').value), bal=parseInt($('balance').value,10), unp=parseInt($('unpaid').value,10)||0;
  const sat=$('satMode').value, fri=$('fri').checked;
- const err=!start?'اختر تاريخ بداية صحيحًا.':(!(bal>=1&&bal<=365)?'أدخل رصيدًا بين 1 و365 يومًا.':'');
- $('err').textContent=err; $('results').hidden=!!err;
+ const err=!start?'اختر تاريخ بداية صحيحًا.':(!(bal>=1&&bal<=365)?'أدخل رصيدًا بين 1 و365 يومًا.':(!(unp>=0&&unp<=60)?'مدة الإجازة بدون راتب يجب أن تكون بين 0 و60 يومًا.':''));
+ $('err').textContent=err; $('results').hidden=!!err; $('unpWarn').hidden=!(unp>15);
  if(err){recs=[];info=null;return}
  const map={}; hols.forEach(h=>{if(parse(h.d)&&!map[h.d])map[h.d]=h.n.trim()||'عطلة'});
  const e4=$('eid4').checked;
@@ -246,36 +258,40 @@ function calc(){
  const comp={};
  if($('shift').checked){
   const owed=[];
-  for(let d=addDays(start,-14),n=0;n<bal*2+80;n++,d=addDays(d,1)){
+  for(let d=addDays(start,-14),n=0;n<(bal+unp)*2+80;n++,d=addDays(d,1)){
    const b=baseName(d);
    if(b!==undefined){if(isRest(d))owed.push(b)}
    else if(!isRest(d)&&d.getUTCDay()!==6&&owed.length)comp[iso(d)]='بدل '+owed.shift();
   }
  }
  const holName=d=>{const b=baseName(d);return b!==undefined?b:comp[iso(d)]};
- const cnt={l:0,f:0,s:0,o:0}; recs=[];
- let cur=start, rem=bal, i=0;
- while(rem>0&&i<2000){
+ const cnt={l:0,u:0,f:0,s:0,o:0}; recs=[];
+ let cur=start, rem=bal, urem=unp, i=0;
+ while((rem>0||urem>0)&&i<2000){
   const k=iso(cur), w=cur.getUTCDay(), hn=holName(cur); let type,cls,counted=false;
   if(hn!==undefined){type='رسمية - '+hn;cls='off';cnt.o++}
   else if(w===5&&fri){type='جمعة';cls='rest';cnt.f++}
   else if(w===6&&sat==='rest'){type='سبت';cls='rest';cnt.s++}
-  else{type='إجازة';cls='leave';counted=true;rem--;cnt.l++}
-  recs.push({idx:++i,iso:k,wd:WD[w],type,cls,counted,rem});
+  else if(rem>0){type='إجازة';cls='leave';counted=true;rem--;cnt.l++}
+  else{type='بدون راتب';cls='unpaid';counted=true;urem--;cnt.u++}
+  recs.push({idx:++i,iso:k,wd:WD[w],type,cls,counted,rem:cls==='unpaid'?urem:(cls==='leave'?rem:(rem>0?rem:urem))});
   cur=addDays(cur,1);
  }
  const last=recs[recs.length-1], first=recs[0];
  let nw=addDays(parse(last.iso),1);
  while(holName(nw)!==undefined||isRest(nw))nw=addDays(nw,1);
- const total=recs.length, other=total-bal;
- info={first:first.iso,last:last.iso,back:iso(nw),backWd:WD[nw.getUTCDay()]};
+ const total=recs.length, other=total-bal-unp;
+ const pr=recs.filter(r=>r.cls==='leave'), ur=recs.filter(r=>r.cls==='unpaid');
+ info={first:first.iso,last:last.iso,back:iso(nw),backWd:WD[nw.getUTCDay()],unp};
  $('summary').innerHTML=
   `<div><small>أول يوم إجازة</small><h3>${fmt(first.iso)}</h3><small>${first.wd}</small></div>
    <div><small>آخر يوم إجازة</small><h3>${fmt(last.iso)}</h3><small>${last.wd}</small></div>
    <div><small>أول دوام</small><h3>${fmt(info.back)}</h3><small>${info.backWd}</small></div>
-   <div><small>المدة الإجمالية</small><h3>${total} يوم</h3><small>${bal} من الرصيد + ${other} عطلة وراحة</small></div>`;
- $('breakdown').innerHTML=`<span>إجازة ${cnt.l}</span><span>جمعة ${cnt.f}</span><span>سبت ${cnt.s}</span><span>رسمية ${cnt.o}</span>`;
- $('printMeta').textContent=`رصيد الإجازة: ${bal} يوم  |  الجمعة: ${fri?'عطلة أسبوعية':'تُحسب من الرصيد'}  |  السبت: ${sat==='rest'?'راحة':'عمل'}  |  تاريخ الإصدار: ${new Date().toLocaleDateString('en-GB')}`;
+   <div><small>المدة الإجمالية</small><h3>${total} يوم</h3><small>${bal} من الرصيد${unp?` + ${unp} بدون راتب`:''} + ${other} عطلة وراحة</small></div>`;
+ $('breakdown').innerHTML=`<span>إجازة ${cnt.l}</span>${unp?`<span>بدون راتب ${cnt.u}</span>`:''}<span>جمعة ${cnt.f}</span><span>سبت ${cnt.s}</span><span>رسمية ${cnt.o}</span>`;
+ $('printMeta').textContent=`رصيد الإجازة: ${bal} يوم${unp?`  |  بدون راتب: ${unp} يوم`:''}  |  الجمعة: ${fri?'عطلة أسبوعية':'تُحسب من الرصيد'}  |  السبت: ${sat==='rest'?'راحة':'عمل'}  |  تاريخ الإصدار: ${new Date().toLocaleDateString('en-GB')}`;
+ $('unpInfo').hidden=!ur.length;
+ if(ur.length)$('unpInfo').innerHTML=`<b>🟣 الإجازة بدون راتب:</b> تبدأ ${fmt(ur[0].iso)} (${ur[0].wd}) وتنتهي ${fmt(ur[ur.length-1].iso)} (${ur[ur.length-1].wd}) — ${unp} يوم. الإجازة المدفوعة تنتهي ${fmt(pr[pr.length-1].iso)}.`;
  const nm={};recs.forEach(r=>{if(r.cls==='off'){const n=r.type.replace('رسمية - ','');nm[n]=(nm[n]||0)+1}});
  $('holsIn').innerHTML=Object.keys(nm).length?'<b>عطل رسمية داخل إجازتك:</b>'+Object.entries(nm).map(([n,c])=>`<span>${esc(n)} × ${c}</span>`).join(''):'';
  $('tbody').innerHTML=recs.map((r,n)=>`<tr class="${r.cls}${n===recs.length-1?' last':''}"><td>${r.idx}</td><td>${fmt(r.iso)}</td><td>${r.wd}</td><td>${esc(r.type)}</td><td>${r.counted?'نعم':'لا'}</td><td>${r.rem}</td></tr>`).join('');
@@ -284,9 +300,11 @@ function calc(){
 function shiftDate(n){const d=parse($('startDate').value)||parse('2027-02-28');$('startDate').value=iso(addDays(d,n));calc()}
 function shiftBal(n){const v=parseInt($('balance').value,10)||0;$('balance').value=Math.min(365,Math.max(1,v+n));calc()}
 
+function shiftUnp(n){const v=parseInt($('unpaid').value,10)||0;$('unpaid').value=Math.min(60,Math.max(0,v+n));calc()}
+$('um').onclick=()=>shiftUnp(-1); $('up').onclick=()=>shiftUnp(1);
 $('dm').onclick=()=>shiftDate(-1); $('dp').onclick=()=>shiftDate(1);
 $('bm').onclick=()=>shiftBal(-1); $('bp').onclick=()=>shiftBal(1);
-['startDate','balance','satMode','fri','shift'].forEach(id=>{$(id).addEventListener(id==='balance'?'input':'change',calc)});
+['startDate','balance','unpaid','satMode','fri','shift'].forEach(id=>{$(id).addEventListener(id==='balance'||id==='unpaid'?'input':'change',calc)});
 $('eid4').addEventListener('change',calc);
 $('autoList').addEventListener('change',e=>{const id=e.target.dataset.a;if(id){auto[id]=e.target.checked;calc()}});
 $('holList').addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&hols[t.dataset.i]){hols[t.dataset.i][t.dataset.k]=t.value;if(t.dataset.k==='d')renderHols(true);calc()}});
@@ -303,7 +321,7 @@ $('csv').onclick=()=>{
 };
 $('share').onclick=async()=>{
  if(!info)return;
- const text=`إجازتي من ${fmt(info.first)} إلى ${fmt(info.last)}، وأول دوام يوم ${info.backWd} ${fmt(info.back)}.`;
+ const text=`إجازتي من ${fmt(info.first)} إلى ${fmt(info.last)}${info.unp?` (منها ${info.unp} يوم بدون راتب)`:''}، وأول دوام يوم ${info.backWd} ${fmt(info.back)}.`;
  try{
   if(navigator.share){await navigator.share({title:'حساب الإجازة',text});return}
   await navigator.clipboard.writeText(text);toast('تم نسخ النتيجة');
