@@ -123,6 +123,7 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
   <input type="number" id="unpaid" inputmode="numeric" min="0" max="60" value="0">
   <button class="btn btn-s" type="button" id="up" aria-label="زيادة أيام بدون راتب">+</button>
  </div>
+ <label class="check"><input type="checkbox" id="unpAll" checked> احتساب الجمعة والسبت والعطل الرسمية ضمن أيام الإجازة بدون راتب</label>
  <p class="note" id="unpNote" style="margin:6px 2px 0">اتركها 0 إذا لا يوجد طلب. الحد المعتاد 15 يومًا في السنة وبموافقة الوزير، وتبدأ بعد آخر يوم من الرصيد مباشرة ولا يُصرف عنها راتب.</p>
  <p class="note" id="unpWarn" hidden style="margin:6px 2px 0;color:var(--err);font-weight:700">⚠️ المدة تتجاوز الحد المعتاد (15 يومًا في السنة). تأكد من موافقة الجهة المختصة.</p>
  <label class="check"><input type="checkbox" id="fri" checked> الجمعة عطلة أسبوعية</label>
@@ -221,7 +222,7 @@ let hols=defHols(), recs=[], info=null;
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify({s:$('startDate').value,b:$('balance').value,sat:$('satMode').value,fri:$('fri').checked,h:hols,a:auto,e4:$('eid4').checked,sh:$('shift').checked,u:$('unpaid').value}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({s:$('startDate').value,b:$('balance').value,sat:$('satMode').value,fri:$('fri').checked,h:hols,a:auto,e4:$('eid4').checked,sh:$('shift').checked,u:$('unpaid').value,ua:$('unpAll').checked}))}catch(e){}}
 function load(){try{
  const o=JSON.parse(localStorage.getItem(KEY)||'null'); if(!o)return;
  if(parse(o.s))$('startDate').value=o.s;
@@ -231,6 +232,7 @@ function load(){try{
  $('eid4').checked=!!o.e4;
  $('shift').checked=o.sh!==false;
  if(o.u!==undefined)$('unpaid').value=o.u;
+ $('unpAll').checked=o.ua!==false;
  if(o.a&&typeof o.a==='object')AUTO.forEach(x=>{if(typeof o.a[x.id]==='boolean')auto[x.id]=o.a[x.id]});
  if(Array.isArray(o.h))hols=o.h.filter(h=>h&&typeof h.d==='string'&&typeof h.n==='string');
 }catch(e){}}
@@ -247,7 +249,7 @@ function renderHols(sort){
 function calc(){
  save();
  const start=parse($('startDate').value), bal=parseInt($('balance').value,10), unp=parseInt($('unpaid').value,10)||0;
- const sat=$('satMode').value, fri=$('fri').checked;
+ const sat=$('satMode').value, fri=$('fri').checked, unpAll=$('unpAll').checked;
  const err=!start?'اختر تاريخ بداية صحيحًا.':(!(bal>=1&&bal<=365)?'أدخل رصيدًا بين 1 و365 يومًا.':(!(unp>=0&&unp<=60)?'مدة الإجازة بدون راتب يجب أن تكون بين 0 و60 يومًا.':''));
  $('err').textContent=err; $('results').hidden=!!err; $('unpWarn').hidden=!(unp>15);
  if(err){recs=[];info=null;return}
@@ -269,7 +271,8 @@ function calc(){
  let cur=start, rem=bal, urem=unp, i=0;
  while((rem>0||urem>0)&&i<2000){
   const k=iso(cur), w=cur.getUTCDay(), hn=holName(cur); let type,cls,counted=false;
-  if(hn!==undefined){type='رسمية - '+hn;cls='off';cnt.o++}
+  if(rem===0&&urem>0&&unpAll){cls='unpaid';counted=true;urem--;cnt.u++;type='بدون راتب'+(hn!==undefined?' - عطلة رسمية':(w===5&&fri?' - جمعة':(w===6&&sat==='rest'?' - سبت':'')))}
+  else if(hn!==undefined){type='رسمية - '+hn;cls='off';cnt.o++}
   else if(w===5&&fri){type='جمعة';cls='rest';cnt.f++}
   else if(w===6&&sat==='rest'){type='سبت';cls='rest';cnt.s++}
   else if(rem>0){type='إجازة';cls='leave';counted=true;rem--;cnt.l++}
@@ -290,8 +293,9 @@ function calc(){
    <div><small>المدة الإجمالية</small><h3>${total} يوم</h3><small>${bal} من الرصيد${unp?` + ${unp} بدون راتب`:''} + ${other} عطلة وراحة</small></div>`;
  $('breakdown').innerHTML=`<span>إجازة ${cnt.l}</span>${unp?`<span>بدون راتب ${cnt.u}</span>`:''}<span>جمعة ${cnt.f}</span><span>سبت ${cnt.s}</span><span>رسمية ${cnt.o}</span>`;
  $('printMeta').textContent=`رصيد الإجازة: ${bal} يوم${unp?`  |  بدون راتب: ${unp} يوم`:''}  |  الجمعة: ${fri?'عطلة أسبوعية':'تُحسب من الرصيد'}  |  السبت: ${sat==='rest'?'راحة':'عمل'}  |  تاريخ الإصدار: ${new Date().toLocaleDateString('en-GB')}`;
+ const ex=ur.filter(r=>r.type.includes(' - ')).length;
  $('unpInfo').hidden=!ur.length;
- if(ur.length)$('unpInfo').innerHTML=`<b>🟣 الإجازة بدون راتب:</b> تبدأ ${fmt(ur[0].iso)} (${ur[0].wd}) وتنتهي ${fmt(ur[ur.length-1].iso)} (${ur[ur.length-1].wd}) — ${unp} يوم. الإجازة المدفوعة تنتهي ${fmt(pr[pr.length-1].iso)}.`;
+ if(ur.length)$('unpInfo').innerHTML=`<b>🟣 الإجازة بدون راتب:</b> تبدأ ${fmt(ur[0].iso)} (${ur[0].wd}) وتنتهي ${fmt(ur[ur.length-1].iso)} (${ur[ur.length-1].wd}) — ${unp} يوم${ex?` (منها ${ex} جمعة أو سبت أو عطلة رسمية محسوبة)`:''}. الإجازة المدفوعة تنتهي ${fmt(pr[pr.length-1].iso)}.`;
  const nm={};recs.forEach(r=>{if(r.cls==='off'){const n=r.type.replace('رسمية - ','');nm[n]=(nm[n]||0)+1}});
  $('holsIn').innerHTML=Object.keys(nm).length?'<b>عطل رسمية داخل إجازتك:</b>'+Object.entries(nm).map(([n,c])=>`<span>${esc(n)} × ${c}</span>`).join(''):'';
  $('tbody').innerHTML=recs.map((r,n)=>`<tr class="${r.cls}${n===recs.length-1?' last':''}"><td>${r.idx}</td><td>${fmt(r.iso)}</td><td>${r.wd}</td><td>${esc(r.type)}</td><td>${r.counted?'نعم':'لا'}</td><td>${r.rem}</td></tr>`).join('');
@@ -304,7 +308,7 @@ function shiftUnp(n){const v=parseInt($('unpaid').value,10)||0;$('unpaid').value
 $('um').onclick=()=>shiftUnp(-1); $('up').onclick=()=>shiftUnp(1);
 $('dm').onclick=()=>shiftDate(-1); $('dp').onclick=()=>shiftDate(1);
 $('bm').onclick=()=>shiftBal(-1); $('bp').onclick=()=>shiftBal(1);
-['startDate','balance','unpaid','satMode','fri','shift'].forEach(id=>{$(id).addEventListener(id==='balance'||id==='unpaid'?'input':'change',calc)});
+['startDate','balance','unpaid','satMode','fri','shift','unpAll'].forEach(id=>{$(id).addEventListener(id==='balance'||id==='unpaid'?'input':'change',calc)});
 $('eid4').addEventListener('change',calc);
 $('autoList').addEventListener('change',e=>{const id=e.target.dataset.a;if(id){auto[id]=e.target.checked;calc()}});
 $('holList').addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&hols[t.dataset.i]){hols[t.dataset.i][t.dataset.k]=t.value;if(t.dataset.k==='d')renderHols(true);calc()}});
