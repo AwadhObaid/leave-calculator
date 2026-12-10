@@ -64,6 +64,11 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
 .credit{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .unpinfo{background:var(--unp);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .langbar{display:flex;justify-content:flex-end;margin-bottom:4px}.langbar select{width:auto;min-height:40px;font-size:15px;padding:6px 10px}
+.install{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:616px;margin-inline:auto;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px}
+.install[hidden]{display:none}
+.install .ibody{display:flex;flex-direction:column;gap:2px}.install .ibody span{color:var(--muted);font-size:14px}
+.install .iact{display:flex;gap:8px}.install .iact .btn{flex:1;min-height:42px}
+body.hasInstall{padding-bottom:170px}
 .note{font-size:13px;color:var(--muted);margin:8px 2px 0}
 #printHead{display:none}
 @page{size:A4;margin:12mm 10mm}
@@ -175,6 +180,10 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
  </div>
 </div>
 <footer class="credit" id="credit"></footer>
+<div id="install" class="install noprint" role="dialog" aria-live="polite" hidden>
+ <div class="ibody"><b data-i18n="instTitle">ثبّت التطبيق على هاتفك</b><span id="instTxt"></span></div>
+ <div class="iact"><button class="btn btn-p" type="button" id="instBtn" data-i18n="instBtn">تثبيت</button><button class="btn btn-s" type="button" id="instLater" data-i18n="instLater">ليس الآن</button></div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -241,6 +250,11 @@ tPdf:['في نافذة الطباعة اختر «حفظ كـ PDF»','In the prin
 shareTitle:['حساب الإجازة','Leave calculation','ছুটির হিসাব','अवकाश गणना'],
 shareTxt:['إجازتي من {f} إلى {l}{u}، وأول دوام يوم {w} {b}.','My leave is from {f} to {l}{u}. First work day: {w} {b}.','আমার ছুটি {f} থেকে {l} পর্যন্ত{u}। কাজে ফেরার দিন: {w} {b}।','मेरा अवकाश {f} से {l} तक है{u}। कार्य पर वापसी: {w} {b}।'],
 shareUnp:[' (منها {n} يوم بدون راتب)',' ({n} of them unpaid)',' (এর মধ্যে {n} দিন বিনা বেতনে)',' (इनमें {n} दिन बिना वेतन)'],
+instTitle:['ثبّت التطبيق على هاتفك','Install the app on your phone','আপনার ফোনে অ্যাপটি ইনস্টল করুন','अपने फ़ोन पर ऐप इंस्टॉल करें'],
+instDesc:['يعمل بدون إنترنت ويفتح بضغطة واحدة من الشاشة الرئيسية.','Works offline and opens in one tap from your home screen.','ইন্টারনেট ছাড়াই চলে এবং হোম স্ক্রিন থেকে এক ট্যাপে খোলে।','बिना इंटरनेट के चलता है और होम स्क्रीन से एक टैप में खुलता है।'],
+instBtn:['تثبيت','Install','ইনস্টল','इंस्टॉल'],instLater:['ليس الآن','Not now','এখন নয়','अभी नहीं'],
+instIos:['اضغط زر المشاركة في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية».','Tap the browser’s Share button, then choose “Add to Home Screen”.','ব্রাউজারের শেয়ার বাটনে চাপ দিন, তারপর “হোম স্ক্রিনে যোগ করুন” বেছে নিন।','ब्राउज़र का शेयर बटन दबाएँ, फिर “होम स्क्रीन पर जोड़ें” चुनें।'],
+instDone:['تم تثبيت التطبيق','App installed','অ্যাপ ইনস্টল হয়েছে','ऐप इंस्टॉल हो गया'],
 docTitle:['إجازة {f} إلى {l}','Leave {f} to {l}','ছুটি {f} থেকে {l}','अवकाश {f} से {l}']
 };
 const t=(k,v)=>{const a=D[k];const x=a?a[LI]:k;return v?x.replace(/\{(\w+)\}/g,(_,y)=>v[y]??''):x};
@@ -389,7 +403,7 @@ function applyLang(l){
  document.querySelectorAll('[data-i18n-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nA)));
  $('credit').innerHTML=t('credit'); document.title=t('title'); $('lang').value=l;
  try{localStorage.setItem('leave-lang',l)}catch(e){}
- renderHols(true); calc();
+ renderHols(true); calc(); renderInstall();
 }
 $('csv').onclick=()=>{
  if(!recs.length)return;
@@ -417,6 +431,24 @@ function doPrint(){
 $('print').onclick=doPrint;
 $('pdf').onclick=()=>{toast(t('tPdf'));setTimeout(doPrint,700)};
 $('lang').addEventListener('change',e=>applyLang(e.target.value));
+// إشعار تثبيت التطبيق
+let dip=null, instMode=null;
+const mm=q=>typeof matchMedia==='function'&&matchMedia(q).matches;
+const isStandalone=()=>mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||mm('(display-mode: minimal-ui)')||navigator.standalone===true;
+const isNative=()=>!!window.Capacitor||location.protocol==='file:'||location.hostname==='localhost';
+function instDismissed(){try{const v=+localStorage.getItem('leave-inst-x');return !!v&&Date.now()-v<7*864e5}catch(e){return false}}
+function renderInstall(){
+ const show=!!instMode&&!isStandalone()&&!instDismissed();
+ $('install').hidden=!show; document.body.classList.toggle('hasInstall',show);
+ if(!show)return;
+ $('instTxt').textContent=t(instMode==='ios'?'instIos':'instDesc');
+ $('instBtn').hidden=instMode==='ios';
+}
+window.addEventListener('beforeinstallprompt',e=>{if(isNative())return;e.preventDefault();dip=e;instMode='prompt';renderInstall()});
+window.addEventListener('appinstalled',()=>{dip=null;instMode=null;renderInstall();toast(t('instDone'))});
+$('instBtn').onclick=async()=>{if(!dip)return;try{dip.prompt();await dip.userChoice}catch(e){}dip=null;instMode=null;renderInstall()};
+$('instLater').onclick=()=>{try{localStorage.setItem('leave-inst-x',String(Date.now()))}catch(e){}renderInstall()};
+{const ua=navigator.userAgent||'';if(!isNative()&&(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!isStandalone())instMode='ios'}
 let L0=null;try{L0=localStorage.getItem('leave-lang')}catch(e){}
 if(!LANGS.includes(L0)){const nl=String(navigator.language||'ar').slice(0,2);L0=LANGS.includes(nl)?nl:'ar'}
 load(); applyLang(L0);
