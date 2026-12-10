@@ -13,7 +13,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f0f4f8;--card:#fff;--ink:#1b2733;--muted:#5d6b7a;--brand:#0b5394;--on-brand:#fff;--line:#d0d9e6;--soft:#eef3fb;--leave:#fff;--rest:#e8f5e9;--off:#fff4d6;--danger:#fde8e8;--unp:#fde8f1;--err:#b3261e;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -21,7 +21,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--card:#18222e;--ink:#e6edf5;--muted:#9fb0c1;--brand:#6fb1ee;--on-brand:#06223b;--line:#2c3b4c;--soft:#223245;--leave:#18222e;--rest:#17331f;--off:#3a3216;--danger:#3d2224;--unp:#3a2230;--err:#ff8a80}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;padding:12px;max-width:640px;margin-inline:auto;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.5}
+body{margin:0;padding:12px;max-width:640px;margin-inline:auto;background:var(--bg);color:var(--ink);font-family:'Tajawal','Noto Sans Bengali','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.5}
 h1{text-align:center;color:var(--brand);font-size:22px;margin:8px 0 14px}
 .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 label{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
@@ -63,6 +63,7 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
 .auto{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.auto .check{margin:8px 0}
 .credit{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .unpinfo{background:var(--unp);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.langbar{display:flex;justify-content:flex-end;margin-bottom:4px}.langbar select{width:auto;min-height:40px;font-size:15px;padding:6px 10px}
 .note{font-size:13px;color:var(--muted);margin:8px 2px 0}
 #printHead{display:none}
 @page{size:A4;margin:12mm 10mm}
@@ -93,62 +94,62 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
 </style>
 </head>
 <body>
-<h1>حاسبة الإجازة</h1>
-<div id="printHead"><h2>حاسبة الإجازة</h2><div id="printMeta"></div></div>
+<div class="langbar noprint"><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select></div>
+<h1 data-i18n="title">حاسبة الإجازة</h1>
+<div id="printHead"><h2 data-i18n="title">حاسبة الإجازة</h2><div id="printMeta"></div></div>
 
 <div class="card noprint">
- <label for="startDate">📅 بداية الإجازة</label>
+ <label for="startDate" data-i18n="start">📅 بداية الإجازة</label>
  <div class="stepper">
-  <button class="btn btn-s" type="button" id="dm" aria-label="يوم سابق">− يوم</button>
+  <button class="btn btn-s" type="button" id="dm" data-i18n="dm">− يوم</button>
   <input type="date" id="startDate" value="2027-02-28">
-  <button class="btn btn-s" type="button" id="dp" aria-label="يوم لاحق">+ يوم</button>
+  <button class="btn btn-s" type="button" id="dp" data-i18n="dp">+ يوم</button>
  </div>
  <div class="grid2" style="margin-top:12px">
   <div>
-   <label for="balance" style="margin-top:0">رصيد الإجازة (أيام)</label>
+   <label for="balance" style="margin-top:0" data-i18n="bal">رصيد الإجازة (أيام)</label>
    <div class="stepper">
-    <button class="btn btn-s" type="button" id="bm" aria-label="إنقاص الرصيد">−</button>
+    <button class="btn btn-s" type="button" id="bm" data-i18n-a="aMinus">−</button>
     <input type="number" id="balance" inputmode="numeric" min="1" max="365" value="53">
-    <button class="btn btn-s" type="button" id="bp" aria-label="زيادة الرصيد">+</button>
+    <button class="btn btn-s" type="button" id="bp" data-i18n-a="aPlus">+</button>
    </div>
   </div>
   <div>
-   <label for="satMode" style="margin-top:0">يوم السبت</label>
-   <select id="satMode"><option value="rest">راحة</option><option value="work">عمل (يُحسب من الرصيد)</option></select>
+   <label for="satMode" style="margin-top:0" data-i18n="sat">يوم السبت</label>
+   <select id="satMode"><option value="rest" data-i18n="satRest">راحة</option><option value="work" data-i18n="satWork">عمل (يُحسب من الرصيد)</option></select>
   </div>
  </div>
- <label for="unpaid" style="margin-top:14px">إجازة بدون راتب بعد انتهاء الرصيد (أيام)</label>
+ <label for="unpaid" style="margin-top:14px" data-i18n="unp">إجازة بدون راتب بعد انتهاء الرصيد (أيام)</label>
  <div class="stepper">
-  <button class="btn btn-s" type="button" id="um" aria-label="إنقاص أيام بدون راتب">−</button>
+  <button class="btn btn-s" type="button" id="um" data-i18n-a="aMinus">−</button>
   <input type="number" id="unpaid" inputmode="numeric" min="0" max="60" value="0">
-  <button class="btn btn-s" type="button" id="up" aria-label="زيادة أيام بدون راتب">+</button>
+  <button class="btn btn-s" type="button" id="up" data-i18n-a="aPlus">+</button>
  </div>
- <label class="check"><input type="checkbox" id="unpAll" checked> احتساب الجمعة والسبت والعطل الرسمية ضمن أيام الإجازة بدون راتب</label>
- <p class="note" id="unpNote" style="margin:6px 2px 0">اتركها 0 إذا لا يوجد طلب. الحد المعتاد 15 يومًا في السنة وبموافقة الوزير، وتبدأ بعد آخر يوم من الرصيد مباشرة ولا يُصرف عنها راتب.</p>
- <p class="note" id="unpWarn" hidden style="margin:6px 2px 0;color:var(--err);font-weight:700">⚠️ المدة تتجاوز الحد المعتاد (15 يومًا في السنة). تأكد من موافقة الجهة المختصة.</p>
- <label class="check"><input type="checkbox" id="fri" checked> الجمعة عطلة أسبوعية</label>
- <label class="check"><input type="checkbox" id="shift" checked> تعويض العطلة الرسمية التي توافق الجمعة أو السبت بأول يوم عمل بعدها (الأحد، وليس السبت)</label>
- <p class="note">التعويض يتبع قرار مجلس الوزراء وديوان الخدمة المدنية في كل مرة، فإن اختلف القرار عن هذا الحساب ألغِ التحديد وأضف اليوم يدويًا من العطل الإضافية.</p>
+ <label class="check"><input type="checkbox" id="unpAll" checked> <span data-i18n="unpAll">احتساب الجمعة والسبت والعطل الرسمية ضمن أيام الإجازة بدون راتب</span></label>
+ <p class="note" id="unpNote" style="margin:6px 2px 0" data-i18n="unpNote"></p>
+ <p class="note" id="unpWarn" hidden style="margin:6px 2px 0;color:var(--err);font-weight:700" data-i18n="unpWarn"></p>
+ <label class="check"><input type="checkbox" id="fri" checked> <span data-i18n="fri">الجمعة عطلة أسبوعية</span></label>
+ <label class="check"><input type="checkbox" id="shift" checked> <span data-i18n="shift"></span></label>
+ <p class="note" data-i18n="shiftNote"></p>
 </div>
 
 <div class="card noprint">
- <label>🗓️ العطل الرسمية التلقائية</label>
- <p class="note" style="margin-top:0">تُضاف تلقائيًا إذا وقعت داخل إجازتك، ولا تُحسب من الرصيد. ألغِ تحديد أي عطلة لا تنطبق عليك.</p>
+ <label data-i18n="autoTitle">🗓️ العطل الرسمية التلقائية</label>
+ <p class="note" style="margin-top:0" data-i18n="autoNote"></p>
  <div class="auto" id="autoList"></div>
- <label class="check"><input type="checkbox" id="eid4"> عيد الأضحى 4 أيام (يشمل 13 ذو الحجة)</label>
- <p class="note">عطل 2027 مُدخلة حسب القائمة الرسمية. السنوات الأخرى تُحسب تقديريًا بتقويم أم القرى وتظهر بعلامة «تقديري»، وقد تختلف يومًا عن الإعلان، فعدّلها من العطل الإضافية.</p>
+ <label class="check"><input type="checkbox" id="eid4"> <span data-i18n="eid4"></span></label>
+ <p class="note" data-i18n="estNote"></p>
 </div>
 
 <div class="card noprint">
- <label>➕ عطل إضافية (اختياري)</label>
+ <label data-i18n="extraTitle">➕ عطل إضافية (اختياري)</label>
  <div id="holList"></div>
  <div class="actions">
-  <button class="btn btn-s" type="button" id="addHol">+ إضافة عطلة</button>
-  <button class="btn btn-s" type="button" id="resetHol">🗑️ مسح الإضافية</button>
+  <button class="btn btn-s" type="button" id="addHol" data-i18n="addHol">+ إضافة عطلة</button>
+  <button class="btn btn-s" type="button" id="resetHol" data-i18n="resetHol">🗑️ مسح الإضافية</button>
  </div>
- <p class="note">للأيام التي تُعلن رسميًا خارج القائمة (تعطيل، جسر بين عطلتين...).</p>
+ <p class="note" data-i18n="extraNote"></p>
 </div>
-
 
 <div id="err" role="alert"></div>
 
@@ -160,27 +161,92 @@ tr.last td{font-weight:700;border-bottom:2px solid var(--brand)}
  <div class="card" style="padding:8px">
   <div class="tw">
    <table>
-    <thead><tr><th>م</th><th>التاريخ</th><th>اليوم</th><th>النوع</th><th>محسوب</th><th>متبقي</th></tr></thead>
+    <thead><tr><th data-i18n="thNo">م</th><th data-i18n="thDate">التاريخ</th><th data-i18n="thDay">اليوم</th><th data-i18n="thType">النوع</th><th data-i18n="thCounted">محسوب</th><th data-i18n="thLeft">متبقي</th></tr></thead>
     <tbody id="tbody"></tbody>
    </table>
   </div>
-  <div class="legend"><span><i style="background:var(--leave)"></i>إجازة محسوبة</span><span><i style="background:var(--unp)"></i>بدون راتب</span><span><i style="background:var(--rest)"></i>راحة أسبوعية</span><span><i style="background:var(--off)"></i>عطلة رسمية</span></div>
+  <div class="legend"><span><i style="background:var(--leave)"></i><b data-i18n="lgLeave" style="font-weight:400">إجازة محسوبة</b></span><span><i style="background:var(--unp)"></i><b data-i18n="lgUnp" style="font-weight:400">بدون راتب</b></span><span><i style="background:var(--rest)"></i><b data-i18n="lgRest" style="font-weight:400">راحة أسبوعية</b></span><span><i style="background:var(--off)"></i><b data-i18n="lgOff" style="font-weight:400">عطلة رسمية</b></span></div>
   <div class="actions">
-   <button class="btn btn-p" type="button" id="pdf">📄 حفظ PDF</button>
-   <button class="btn btn-p" type="button" id="csv">📥 تصدير Excel</button>
-   <button class="btn btn-s" type="button" id="share">📤 مشاركة النتيجة</button>
-   <button class="btn btn-s" type="button" id="print">🖨️ طباعة</button>
+   <button class="btn btn-p" type="button" id="pdf" data-i18n="pdf">📄 حفظ PDF</button>
+   <button class="btn btn-p" type="button" id="csv" data-i18n="csv">📥 تصدير Excel</button>
+   <button class="btn btn-s" type="button" id="share" data-i18n="share">📤 مشاركة النتيجة</button>
+   <button class="btn btn-s" type="button" id="print" data-i18n="print">🖨️ طباعة</button>
   </div>
  </div>
 </div>
-<footer class="credit">تم التطوير والبرمجة بواسطة المهندس : عوض فغمه | <bdi dir="ltr">Awadh Faghmah</bdi></footer>
+<footer class="credit" id="credit"></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const LANGS=['ar','en','bn','hi']; let LANG='ar', LI=0;
+const WDS=[['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार']];
+const wdn=i=>WDS[LI][i];
+// [العربية, English, বাংলা, हिन्दी]
+const D={
+title:['حاسبة الإجازة','Leave Calculator','ছুটি ক্যালকুলেটর','अवकाश कैलकुलेटर'],
+start:['📅 بداية الإجازة','📅 Leave start date','📅 ছুটি শুরুর তারিখ','📅 अवकाश प्रारंभ तिथि'],
+dm:['− يوم','− Day','− দিন','− दिन'],dp:['+ يوم','+ Day','+ দিন','+ दिन'],
+aMinus:['إنقاص','Decrease','কমান','घटाएँ'],aPlus:['زيادة','Increase','বাড়ান','बढ़ाएँ'],
+bal:['رصيد الإجازة (أيام)','Leave balance (days)','ছুটির জমা (দিন)','अवकाश शेष (दिन)'],
+sat:['يوم السبت','Saturday','শনিবার','शनिवार'],
+satRest:['راحة','Rest day','বিশ্রামের দিন','विश्राम दिवस'],
+satWork:['عمل (يُحسب من الرصيد)','Working day (counted from balance)','কর্মদিবস (জমা থেকে গণনা)','कार्य दिवस (शेष से गिना जाएगा)'],
+sWork:['عمل','Work','কাজ','कार्य'],
+unp:['إجازة بدون راتب بعد انتهاء الرصيد (أيام)','Unpaid leave after the balance ends (days)','জমা শেষ হওয়ার পর বিনা বেতনে ছুটি (দিন)','शेष समाप्त होने के बाद बिना वेतन अवकाश (दिन)'],
+unpAll:['احتساب الجمعة والسبت والعطل الرسمية ضمن أيام الإجازة بدون راتب','Count Fridays, Saturdays and official holidays within the unpaid leave days','বিনা বেতনের ছুটির দিনগুলোর মধ্যে শুক্রবার, শনিবার ও সরকারি ছুটি গণনা করুন','बिना वेतन अवकाश के दिनों में शुक्रवार, शनिवार और आधिकारिक छुट्टियाँ गिनें'],
+unpNote:['اتركها 0 إذا لا يوجد طلب. الحد المعتاد 15 يومًا في السنة وبموافقة الوزير، وتبدأ بعد آخر يوم من الرصيد مباشرة ولا يُصرف عنها راتب.','Leave it at 0 if there is no request. The usual limit is 15 days a year with the minister’s approval; it starts right after the last day of the balance and carries no salary.','অনুরোধ না থাকলে 0 রাখুন। সাধারণ সীমা বছরে 15 দিন, মন্ত্রীর অনুমোদনসাপেক্ষে; এটি জমার শেষ দিনের ঠিক পরে শুরু হয় এবং এর জন্য বেতন দেওয়া হয় না।','अनुरोध न होने पर 0 रखें। सामान्य सीमा वर्ष में 15 दिन है, मंत्री की स्वीकृति से; यह शेष के अंतिम दिन के तुरंत बाद शुरू होती है और इसका वेतन नहीं मिलता।'],
+unpWarn:['⚠️ المدة تتجاوز الحد المعتاد (15 يومًا في السنة). تأكد من موافقة الجهة المختصة.','⚠️ The period exceeds the usual limit (15 days a year). Make sure the competent authority approves.','⚠️ সময়কাল সাধারণ সীমা (বছরে 15 দিন) ছাড়িয়ে গেছে। যথাযথ কর্তৃপক্ষের অনুমোদন নিশ্চিত করুন।','⚠️ अवधि सामान्य सीमा (वर्ष में 15 दिन) से अधिक है। सक्षम प्राधिकारी की स्वीकृति सुनिश्चित करें।'],
+fri:['الجمعة عطلة أسبوعية','Friday is a weekly day off','শুক্রবার সাপ্তাহিক ছুটি','शुक्रवार साप्ताहिक अवकाश है'],
+friOff:['عطلة أسبوعية','Weekly day off','সাপ্তাহিক ছুটি','साप्ताहिक अवकाश'],
+friCount:['تُحسب من الرصيد','Counted from balance','জমা থেকে গণনা','शेष से गिना जाता है'],
+shift:['تعويض العطلة الرسمية التي توافق الجمعة أو السبت بأول يوم عمل بعدها (الأحد، وليس السبت)','Compensate an official holiday that falls on Friday or Saturday with the next working day (Sunday, not Saturday)','শুক্র বা শনিবারে পড়া সরকারি ছুটির বদলে পরবর্তী কর্মদিবস (রবিবার, শনিবার নয়) ছুটি দিন','शुक्रवार या शनिवार को पड़ने वाली आधिकारिक छुट्टी के बदले अगला कार्य दिवस (रविवार, शनिवार नहीं) दें'],
+shiftNote:['التعويض يتبع قرار مجلس الوزراء وديوان الخدمة المدنية في كل مرة، فإن اختلف القرار عن هذا الحساب ألغِ التحديد وأضف اليوم يدويًا من العطل الإضافية.','Compensation follows the decision of the Council of Ministers and the Civil Service Bureau each time. If the decision differs from this calculation, untick it and add the day manually under extra holidays.','বদলি ছুটি প্রতিবার মন্ত্রিসভা ও সিভিল সার্ভিস ব্যুরোর সিদ্ধান্ত অনুযায়ী হয়। সিদ্ধান্ত এই হিসাব থেকে আলাদা হলে টিক তুলে দিন এবং “অতিরিক্ত ছুটি” থেকে দিনটি হাতে যোগ করুন।','प्रतिपूर्ति हर बार मंत्रिपरिषद और सिविल सेवा ब्यूरो के निर्णय पर निर्भर है। निर्णय इस गणना से अलग हो तो चयन हटाएँ और “अतिरिक्त छुट्टियाँ” में दिन स्वयं जोड़ें।'],
+autoTitle:['🗓️ العطل الرسمية التلقائية','🗓️ Automatic official holidays','🗓️ স্বয়ংক্রিয় সরকারি ছুটি','🗓️ स्वचालित आधिकारिक छुट्टियाँ'],
+autoNote:['تُضاف تلقائيًا إذا وقعت داخل إجازتك، ولا تُحسب من الرصيد. ألغِ تحديد أي عطلة لا تنطبق عليك.','Added automatically when they fall inside your leave, and not counted from the balance. Untick any holiday that does not apply to you.','আপনার ছুটির মধ্যে পড়লে স্বয়ংক্রিয়ভাবে যোগ হয় এবং জমা থেকে গণনা হয় না। যে ছুটি প্রযোজ্য নয় তার টিক তুলে দিন।','आपके अवकाश के भीतर पड़ने पर अपने आप जुड़ जाती हैं और शेष से नहीं गिनी जातीं। जो छुट्टी लागू न हो उसका चयन हटाएँ।'],
+eid4:['عيد الأضحى 4 أيام (يشمل 13 ذو الحجة)','Eid al-Adha 4 days (includes 13 Dhu al-Hijjah)','ঈদুল আযহা 4 দিন (13 জিলহজ সহ)','ईद अल-अज़हा 4 दिन (13 ज़ुल-हिज्जा सहित)'],
+estNote:['عطل 2027 مُدخلة حسب القائمة الرسمية. السنوات الأخرى تُحسب تقديريًا بتقويم أم القرى وتظهر بعلامة «تقديري»، وقد تختلف يومًا عن الإعلان، فعدّلها من العطل الإضافية.','2027 holidays follow the official list. Other years are estimated with the Umm al-Qura calendar and marked “Estimated”; they may differ by a day from the announcement, so adjust them under extra holidays.','2027 সালের ছুটি সরকারি তালিকা অনুযায়ী। অন্য বছরগুলো উম্মুল কুরা ক্যালেন্ডারে আনুমানিক হিসাব করা হয় এবং “আনুমানিক” চিহ্ন দেখায়; ঘোষণার সঙ্গে এক দিনের তফাত হতে পারে, তাই “অতিরিক্ত ছুটি” থেকে সংশোধন করুন।','2027 की छुट्टियाँ आधिकारिक सूची के अनुसार हैं। अन्य वर्षों की गणना उम्म अल-क़ुरा कैलेंडर से अनुमानित होती है और “अनुमानित” चिह्न दिखता है; घोषणा से एक दिन का अंतर हो सकता है, इसलिए “अतिरिक्त छुट्टियाँ” में सुधारें।'],
+extraTitle:['➕ عطل إضافية (اختياري)','➕ Extra holidays (optional)','➕ অতিরিক্ত ছুটি (ঐচ্ছিক)','➕ अतिरिक्त छुट्टियाँ (वैकल्पिक)'],
+addHol:['+ إضافة عطلة','+ Add holiday','+ ছুটি যোগ করুন','+ छुट्टी जोड़ें'],
+resetHol:['🗑️ مسح الإضافية','🗑️ Clear extras','🗑️ অতিরিক্তগুলো মুছুন','🗑️ अतिरिक्त हटाएँ'],
+extraNote:['للأيام التي تُعلن رسميًا خارج القائمة (تعطيل، جسر بين عطلتين...).','For days officially announced outside the list (closures, a bridge between two holidays...).','তালিকার বাইরে সরকারিভাবে ঘোষিত দিনের জন্য (বন্ধ, দুই ছুটির মাঝের সেতু দিন ইত্যাদি)।','सूची के बाहर आधिकारिक रूप से घोषित दिनों के लिए (बंदी, दो छुट्टियों के बीच का पुल दिन आदि)।'],
+thNo:['م','#','#','#'],thDate:['التاريخ','Date','তারিখ','तिथि'],thDay:['اليوم','Day','বার','दिन'],thType:['النوع','Type','ধরন','प्रकार'],thCounted:['محسوب','Counted','গণনা','गिना गया'],thLeft:['متبقي','Left','বাকি','शेष'],
+lgLeave:['إجازة محسوبة','Counted leave','গণনাকৃত ছুটি','गिनी गई छुट्टी'],lgUnp:['بدون راتب','Unpaid','বিনা বেতন','बिना वेतन'],lgRest:['راحة أسبوعية','Weekly rest','সাপ্তাহিক বিশ্রাম','साप्ताहिक अवकाश'],lgOff:['عطلة رسمية','Official holiday','সরকারি ছুটি','आधिकारिक छुट्टी'],
+pdf:['📄 حفظ PDF','📄 Save PDF','📄 PDF সংরক্ষণ','📄 PDF सहेजें'],csv:['📥 تصدير Excel','📥 Export Excel','📥 Excel এক্সপোর্ট','📥 Excel निर्यात'],share:['📤 مشاركة النتيجة','📤 Share result','📤 ফলাফল শেয়ার','📤 परिणाम साझा करें'],print:['🖨️ طباعة','🖨️ Print','🖨️ প্রিন্ট','🖨️ प्रिंट'],
+credit:['تم التطوير والبرمجة بواسطة المهندس : عوض فغمه | <bdi dir="ltr">Awadh Faghmah</bdi>','Developed and programmed by Engineer: Awadh Faghmah | <bdi dir="rtl">عوض فغمه</bdi>','প্রকৌশলী Awadh Faghmah (<bdi dir="rtl">عوض فغمه</bdi>) কর্তৃক উন্নয়ন ও প্রোগ্রামিং','इंजीनियर Awadh Faghmah (<bdi dir="rtl">عوض فغمه</bdi>) द्वारा विकसित एवं प्रोग्राम किया गया'],
+h_ny:['رأس السنة الميلادية','New Year’s Day','ইংরেজি নববর্ষ','नव वर्ष'],h_nat:['العيد الوطني','National Day','জাতীয় দিবস','राष्ट्रीय दिवस'],h_lib:['عيد التحرير','Liberation Day','মুক্তি দিবস','मुक्ति दिवस'],
+h_isra:['الإسراء والمعراج','Isra and Mi’raj','ইসরা ও মিরাজ','इसरा और मेराज'],h_fitr:['عيد الفطر','Eid al-Fitr','ঈদুল ফিতর','ईद अल-फ़ित्र'],h_arafa:['وقفة عرفة','Arafat Day','আরাফাতের দিন','अरफ़ा दिवस'],
+h_adha:['عيد الأضحى','Eid al-Adha','ঈদুল আযহা','ईद अल-अज़हा'],h_hny:['رأس السنة الهجرية','Islamic New Year','হিজরি নববর্ষ','हिजरी नव वर्ष'],h_mawlid:['المولد النبوي','Prophet’s Birthday','মহানবীর জন্মদিন (মিলাদুন্নবী)','पैग़ंबर का जन्मदिन (मीलाद-उन-नबी)'],
+est:['تقديري','Estimated','আনুমানিক','अनुमानित'],comp:['بدل','In lieu of','বদলি:','बदले में:'],holDef:['عطلة','Holiday','ছুটি','छुट्टी'],
+errDate:['اختر تاريخ بداية صحيحًا.','Choose a valid start date.','সঠিক শুরুর তারিখ বেছে নিন।','मान्य प्रारंभ तिथि चुनें।'],
+errBal:['أدخل رصيدًا بين 1 و365 يومًا.','Enter a balance between 1 and 365 days.','1 থেকে 365 দিনের মধ্যে জমা লিখুন।','1 से 365 दिन के बीच शेष दर्ज करें।'],
+errUnp:['مدة الإجازة بدون راتب يجب أن تكون بين 0 و60 يومًا.','Unpaid leave must be between 0 and 60 days.','বিনা বেতনের ছুটি 0 থেকে 60 দিনের মধ্যে হতে হবে।','बिना वेतन अवकाश 0 से 60 दिन के बीच होना चाहिए।'],
+tHol:['عطلة رسمية','official holiday','সরকারি ছুটি','आधिकारिक छुट्टी'],tFri:['جمعة','Friday','শুক্রবার','शुक्रवार'],tSat:['سبت','Saturday','শনিবার','शनिवार'],tLeave:['إجازة','Leave','ছুটি','अवकाश'],tOff:['رسمية','Official','সরকারি','आधिकारिक'],
+yes:['نعم','Yes','হ্যাঁ','हाँ'],no:['لا','No','না','नहीं'],
+sumFirst:['أول يوم إجازة','First day of leave','ছুটির প্রথম দিন','अवकाश का पहला दिन'],sumLast:['آخر يوم إجازة','Last day of leave','ছুটির শেষ দিন','अवकाश का अंतिम दिन'],sumBack:['أول دوام','First work day','কাজে ফেরার দিন','कार्य पर वापसी का दिन'],sumTotal:['المدة الإجمالية','Total duration','মোট সময়কাল','कुल अवधि'],
+dayN:['{n} يوم','{n} days','{n} দিন','{n} दिन'],
+sumSub:['{b} من الرصيد{u} + {o} عطلة وراحة','{b} from balance{u} + {o} holidays and rest days','{b} জমা থেকে{u} + {o} ছুটি ও বিশ্রামের দিন','{b} शेष से{u} + {o} छुट्टी व विश्राम के दिन'],
+sumUnp:[' + {n} بدون راتب',' + {n} unpaid',' + {n} বিনা বেতন',' + {n} बिना वेतन'],
+holsIn:['عطل رسمية داخل إجازتك:','Official holidays within your leave:','আপনার ছুটির মধ্যে সরকারি ছুটি:','आपके अवकाश के भीतर आधिकारिक छुट्टियाँ:'],
+unpInfo:['<b>🟣 الإجازة بدون راتب:</b> تبدأ {s} ({sw}) وتنتهي {e} ({ew}) — {n} يوم{x}. الإجازة المدفوعة تنتهي {p}.','<b>🟣 Unpaid leave:</b> starts {s} ({sw}) and ends {e} ({ew}) — {n} days{x}. Paid leave ends {p}.','<b>🟣 বিনা বেতনের ছুটি:</b> শুরু {s} ({sw}), শেষ {e} ({ew}) — {n} দিন{x}। বেতনসহ ছুটি শেষ {p}।','<b>🟣 बिना वेतन अवकाश:</b> {s} ({sw}) से {e} ({ew}) तक — {n} दिन{x}। वेतन सहित अवकाश {p} को समाप्त होता है।'],
+unpEx:[' (منها {n} جمعة أو سبت أو عطلة رسمية محسوبة)',' ({n} of them Fridays, Saturdays or official holidays, counted)',' (এর মধ্যে {n} দিন শুক্র, শনি বা সরকারি ছুটি, গণনাকৃত)',' (इनमें {n} दिन शुक्रवार, शनिवार या आधिकारिक छुट्टी, गिने गए)'],
+meta:['رصيد الإجازة: {b} يوم{u}  |  الجمعة: {f}  |  السبت: {s}  |  تاريخ الإصدار: {d}','Leave balance: {b} days{u}  |  Friday: {f}  |  Saturday: {s}  |  Issued: {d}','ছুটির জমা: {b} দিন{u}  |  শুক্রবার: {f}  |  শনিবার: {s}  |  প্রস্তুতের তারিখ: {d}','अवकाश शेष: {b} दिन{u}  |  शुक्रवार: {f}  |  शनिवार: {s}  |  जारी तिथि: {d}'],
+metaUnp:['  |  بدون راتب: {n} يوم','  |  Unpaid: {n} days','  |  বিনা বেতন: {n} দিন','  |  बिना वेतन: {n} दिन'],
+noHols:['لا توجد عطل مضافة.','No extra holidays added.','কোনো অতিরিক্ত ছুটি যোগ করা হয়নি।','कोई अतिरिक्त छुट्टी नहीं जोड़ी गई।'],
+noHijri:['متصفحك لا يدعم التقويم الهجري، لذا تُضاف العطل الميلادية فقط.','Your browser does not support the Hijri calendar, so only Gregorian holidays are added.','আপনার ব্রাউজার হিজরি ক্যালেন্ডার সমর্থন করে না, তাই শুধু গ্রেগরীয় ছুটি যোগ হয়।','आपका ब्राउज़र हिजरी कैलेंडर का समर्थन नहीं करता, इसलिए केवल ग्रेगोरियन छुट्टियाँ जुड़ती हैं।'],
+aDate:['تاريخ العطلة','Holiday date','ছুটির তারিখ','छुट्टी की तिथि'],aName:['اسم العطلة','Holiday name','ছুটির নাম','छुट्टी का नाम'],aDel:['حذف العطلة','Delete holiday','ছুটি মুছুন','छुट्टी हटाएँ'],
+tReset:['تم مسح العطل الإضافية','Extra holidays cleared','অতিরিক্ত ছুটি মুছে ফেলা হয়েছে','अतिरिक्त छुट्टियाँ हटा दी गईं'],
+tCopied:['تم نسخ النتيجة','Result copied','ফলাফল কপি হয়েছে','परिणाम कॉपी हो गया'],
+tShareFail:['تعذّرت المشاركة، انسخ النتيجة يدويًا','Sharing failed, copy the result manually','শেয়ার করা যায়নি, ফলাফল হাতে কপি করুন','साझा नहीं हो सका, परिणाम स्वयं कॉपी करें'],
+tPdf:['في نافذة الطباعة اختر «حفظ كـ PDF»','In the print window choose “Save as PDF”','প্রিন্ট উইন্ডোতে “PDF হিসেবে সংরক্ষণ” বেছে নিন','प्रिंट विंडो में “PDF के रूप में सहेजें” चुनें'],
+shareTitle:['حساب الإجازة','Leave calculation','ছুটির হিসাব','अवकाश गणना'],
+shareTxt:['إجازتي من {f} إلى {l}{u}، وأول دوام يوم {w} {b}.','My leave is from {f} to {l}{u}. First work day: {w} {b}.','আমার ছুটি {f} থেকে {l} পর্যন্ত{u}। কাজে ফেরার দিন: {w} {b}।','मेरा अवकाश {f} से {l} तक है{u}। कार्य पर वापसी: {w} {b}।'],
+shareUnp:[' (منها {n} يوم بدون راتب)',' ({n} of them unpaid)',' (এর মধ্যে {n} দিন বিনা বেতনে)',' (इनमें {n} दिन बिना वेतन)'],
+docTitle:['إجازة {f} إلى {l}','Leave {f} to {l}','ছুটি {f} থেকে {l}','अवकाश {f} से {l}']
+};
+const t=(k,v)=>{const a=D[k];const x=a?a[LI]:k;return v?x.replace(/\{(\w+)\}/g,(_,y)=>v[y]??''):x};
 const KEY='leave-calc-v3';
-const AUTO=[{id:'ny',n:'رأس السنة الميلادية'},{id:'nat',n:'العيد الوطني'},{id:'lib',n:'عيد التحرير'},{id:'isra',n:'الإسراء والمعراج'},{id:'fitr',n:'عيد الفطر'},{id:'arafa',n:'وقفة عرفة'},{id:'adha',n:'عيد الأضحى'},{id:'hny',n:'رأس السنة الهجرية'},{id:'mawlid',n:'المولد النبوي'}];
-const NAME=Object.fromEntries(AUTO.map(a=>[a.id,a.n]));
+const AUTO=['ny','nat','lib','isra','fitr','arafa','adha','hny','mawlid'].map(id=>({id}));
+const NAME=new Proxy({},{get:(_,id)=>t('h_'+id)});
 let auto={};AUTO.forEach(a=>auto[a.id]=true);
 let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});if(HF.resolvedOptions().calendar!=='islamic-umalqura')HF=null}catch(e){HF=null}
 const hc={};
@@ -210,7 +276,7 @@ function autoLookup(d,e4){
  }
  const id=autoId(d,e4);return id?{id,est:HIJRI_IDS.has(id)}:null;
 }
-function autoName(d,e4){const r=autoLookup(d,e4);return r&&auto[r.id]?NAME[r.id]+(r.est?' (تقديري)':''):undefined}
+function autoName(d,e4){const r=autoLookup(d,e4);return r&&auto[r.id]?NAME[r.id]+(r.est?' ('+t('est')+')':''):undefined}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null};
@@ -238,22 +304,22 @@ function load(){try{
 }catch(e){}}
 
 function renderAuto(){
- $('autoList').innerHTML=AUTO.map(a=>`<label class="check"><input type="checkbox" data-a="${a.id}"${auto[a.id]?' checked':''}> ${a.n}</label>`).join('')+(HF?'':'<p class="note" style="grid-column:1/-1">متصفحك لا يدعم التقويم الهجري، لذا تُضاف العطل الميلادية فقط.</p>');
+ $('autoList').innerHTML=AUTO.map(a=>`<label class="check"><input type="checkbox" data-a="${a.id}"${auto[a.id]?' checked':''}> ${NAME[a.id]}</label>`).join('')+(HF?'':'<p class="note" style="grid-column:1/-1">'+t('noHijri')+'</p>');
 }
 function renderHols(sort){
  renderAuto();
  if(sort)hols.sort((a,b)=>a.d.localeCompare(b.d));
- $('holList').innerHTML=hols.map((h,i)=>`<div class="hrow"><input type="date" value="${esc(h.d)}" data-i="${i}" data-k="d" aria-label="تاريخ العطلة"><input type="text" value="${esc(h.n)}" data-i="${i}" data-k="n" aria-label="اسم العطلة" maxlength="40"><button class="btn del" type="button" data-del="${i}" aria-label="حذف العطلة">✕</button></div>`).join('')||'<p class="note">لا توجد عطل مضافة.</p>';
+ $('holList').innerHTML=hols.map((h,i)=>`<div class="hrow"><input type="date" value="${esc(h.d)}" data-i="${i}" data-k="d" aria-label="${t('aDate')}"><input type="text" value="${esc(h.n)}" data-i="${i}" data-k="n" aria-label="${t('aName')}" maxlength="40"><button class="btn del" type="button" data-del="${i}" aria-label="${t('aDel')}">✕</button></div>`).join('')||'<p class="note">'+t('noHols')+'</p>';
 }
 
 function calc(){
  save();
  const start=parse($('startDate').value), bal=parseInt($('balance').value,10), unp=parseInt($('unpaid').value,10)||0;
  const sat=$('satMode').value, fri=$('fri').checked, unpAll=$('unpAll').checked;
- const err=!start?'اختر تاريخ بداية صحيحًا.':(!(bal>=1&&bal<=365)?'أدخل رصيدًا بين 1 و365 يومًا.':(!(unp>=0&&unp<=60)?'مدة الإجازة بدون راتب يجب أن تكون بين 0 و60 يومًا.':''));
+ const err=!start?t('errDate'):(!(bal>=1&&bal<=365)?t('errBal'):(!(unp>=0&&unp<=60)?t('errUnp'):''));
  $('err').textContent=err; $('results').hidden=!!err; $('unpWarn').hidden=!(unp>15);
  if(err){recs=[];info=null;return}
- const map={}; hols.forEach(h=>{if(parse(h.d)&&!map[h.d])map[h.d]=h.n.trim()||'عطلة'});
+ const map={}; hols.forEach(h=>{if(parse(h.d)&&!map[h.d])map[h.d]=h.n.trim()||t('holDef')});
  const e4=$('eid4').checked;
  const baseName=d=>{const k=iso(d);return map[k]!==undefined?map[k]:autoName(d,e4)};
  const isRest=d=>{const w=d.getUTCDay();return (w===5&&fri)||(w===6&&sat==='rest')};
@@ -263,21 +329,21 @@ function calc(){
   for(let d=addDays(start,-14),n=0;n<(bal+unp)*2+80;n++,d=addDays(d,1)){
    const b=baseName(d);
    if(b!==undefined){if(isRest(d))owed.push(b)}
-   else if(!isRest(d)&&d.getUTCDay()!==6&&owed.length)comp[iso(d)]='بدل '+owed.shift();
+   else if(!isRest(d)&&d.getUTCDay()!==6&&owed.length)comp[iso(d)]=t('comp')+' '+owed.shift();
   }
  }
  const holName=d=>{const b=baseName(d);return b!==undefined?b:comp[iso(d)]};
  const cnt={l:0,u:0,f:0,s:0,o:0}; recs=[];
  let cur=start, rem=bal, urem=unp, i=0;
  while((rem>0||urem>0)&&i<2000){
-  const k=iso(cur), w=cur.getUTCDay(), hn=holName(cur); let type,cls,counted=false;
-  if(rem===0&&urem>0&&unpAll){cls='unpaid';counted=true;urem--;cnt.u++;type='بدون راتب'+(hn!==undefined?' - عطلة رسمية':(w===5&&fri?' - جمعة':(w===6&&sat==='rest'?' - سبت':'')))}
-  else if(hn!==undefined){type='رسمية - '+hn;cls='off';cnt.o++}
-  else if(w===5&&fri){type='جمعة';cls='rest';cnt.f++}
-  else if(w===6&&sat==='rest'){type='سبت';cls='rest';cnt.s++}
-  else if(rem>0){type='إجازة';cls='leave';counted=true;rem--;cnt.l++}
-  else{type='بدون راتب';cls='unpaid';counted=true;urem--;cnt.u++}
-  recs.push({idx:++i,iso:k,wd:WD[w],type,cls,counted,rem:cls==='unpaid'?urem:(cls==='leave'?rem:(rem>0?rem:urem))});
+  const k=iso(cur), w=cur.getUTCDay(), hn=holName(cur); let type,cls,counted=false,ext=false;
+  if(rem===0&&urem>0&&unpAll){cls='unpaid';counted=true;urem--;cnt.u++;ext=hn!==undefined||(w===5&&fri)||(w===6&&sat==='rest');type=t('lgUnp')+(hn!==undefined?' - '+t('tHol'):(w===5&&fri?' - '+t('tFri'):(w===6&&sat==='rest'?' - '+t('tSat'):'')))}
+  else if(hn!==undefined){type=t('tOff')+' - '+hn;cls='off';cnt.o++}
+  else if(w===5&&fri){type=t('tFri');cls='rest';cnt.f++}
+  else if(w===6&&sat==='rest'){type=t('tSat');cls='rest';cnt.s++}
+  else if(rem>0){type=t('tLeave');cls='leave';counted=true;rem--;cnt.l++}
+  else{type=t('lgUnp');cls='unpaid';counted=true;urem--;cnt.u++}
+  recs.push({idx:++i,iso:k,wd:wdn(w),type,cls,counted,ext,hn,rem:cls==='unpaid'?urem:(cls==='leave'?rem:(rem>0?rem:urem))});
   cur=addDays(cur,1);
  }
  const last=recs[recs.length-1], first=recs[0];
@@ -285,20 +351,20 @@ function calc(){
  while(holName(nw)!==undefined||isRest(nw))nw=addDays(nw,1);
  const total=recs.length, other=total-bal-unp;
  const pr=recs.filter(r=>r.cls==='leave'), ur=recs.filter(r=>r.cls==='unpaid');
- info={first:first.iso,last:last.iso,back:iso(nw),backWd:WD[nw.getUTCDay()],unp};
+ info={first:first.iso,last:last.iso,back:iso(nw),backWd:wdn(nw.getUTCDay()),unp};
  $('summary').innerHTML=
-  `<div><small>أول يوم إجازة</small><h3>${fmt(first.iso)}</h3><small>${first.wd}</small></div>
-   <div><small>آخر يوم إجازة</small><h3>${fmt(last.iso)}</h3><small>${last.wd}</small></div>
-   <div><small>أول دوام</small><h3>${fmt(info.back)}</h3><small>${info.backWd}</small></div>
-   <div><small>المدة الإجمالية</small><h3>${total} يوم</h3><small>${bal} من الرصيد${unp?` + ${unp} بدون راتب`:''} + ${other} عطلة وراحة</small></div>`;
- $('breakdown').innerHTML=`<span>إجازة ${cnt.l}</span>${unp?`<span>بدون راتب ${cnt.u}</span>`:''}<span>جمعة ${cnt.f}</span><span>سبت ${cnt.s}</span><span>رسمية ${cnt.o}</span>`;
- $('printMeta').textContent=`رصيد الإجازة: ${bal} يوم${unp?`  |  بدون راتب: ${unp} يوم`:''}  |  الجمعة: ${fri?'عطلة أسبوعية':'تُحسب من الرصيد'}  |  السبت: ${sat==='rest'?'راحة':'عمل'}  |  تاريخ الإصدار: ${new Date().toLocaleDateString('en-GB')}`;
- const ex=ur.filter(r=>r.type.includes(' - ')).length;
+  `<div><small>${t('sumFirst')}</small><h3>${fmt(first.iso)}</h3><small>${first.wd}</small></div>
+   <div><small>${t('sumLast')}</small><h3>${fmt(last.iso)}</h3><small>${last.wd}</small></div>
+   <div><small>${t('sumBack')}</small><h3>${fmt(info.back)}</h3><small>${info.backWd}</small></div>
+   <div><small>${t('sumTotal')}</small><h3>${t('dayN',{n:total})}</h3><small>${t('sumSub',{b:bal,u:unp?t('sumUnp',{n:unp}):'',o:other})}</small></div>`;
+ $('breakdown').innerHTML=`<span>${t('tLeave')} ${cnt.l}</span>${unp?`<span>${t('lgUnp')} ${cnt.u}</span>`:''}<span>${t('tFri')} ${cnt.f}</span><span>${t('tSat')} ${cnt.s}</span><span>${t('tOff')} ${cnt.o}</span>`;
+ $('printMeta').textContent=t('meta',{b:bal,u:unp?t('metaUnp',{n:unp}):'',f:fri?t('friOff'):t('friCount'),s:sat==='rest'?t('satRest'):t('sWork'),d:new Date().toLocaleDateString('en-GB')});
+ const ex=ur.filter(r=>r.ext).length;
  $('unpInfo').hidden=!ur.length;
- if(ur.length)$('unpInfo').innerHTML=`<b>🟣 الإجازة بدون راتب:</b> تبدأ ${fmt(ur[0].iso)} (${ur[0].wd}) وتنتهي ${fmt(ur[ur.length-1].iso)} (${ur[ur.length-1].wd}) — ${unp} يوم${ex?` (منها ${ex} جمعة أو سبت أو عطلة رسمية محسوبة)`:''}. الإجازة المدفوعة تنتهي ${fmt(pr[pr.length-1].iso)}.`;
- const nm={};recs.forEach(r=>{if(r.cls==='off'){const n=r.type.replace('رسمية - ','');nm[n]=(nm[n]||0)+1}});
- $('holsIn').innerHTML=Object.keys(nm).length?'<b>عطل رسمية داخل إجازتك:</b>'+Object.entries(nm).map(([n,c])=>`<span>${esc(n)} × ${c}</span>`).join(''):'';
- $('tbody').innerHTML=recs.map((r,n)=>`<tr class="${r.cls}${n===recs.length-1?' last':''}"><td>${r.idx}</td><td>${fmt(r.iso)}</td><td>${r.wd}</td><td>${esc(r.type)}</td><td>${r.counted?'نعم':'لا'}</td><td>${r.rem}</td></tr>`).join('');
+ if(ur.length)$('unpInfo').innerHTML=t('unpInfo',{s:fmt(ur[0].iso),sw:ur[0].wd,e:fmt(ur[ur.length-1].iso),ew:ur[ur.length-1].wd,n:unp,x:ex?t('unpEx',{n:ex}):'',p:fmt(pr[pr.length-1].iso)});
+ const nm={};recs.forEach(r=>{if(r.cls==='off'){nm[r.hn]=(nm[r.hn]||0)+1}});
+ $('holsIn').innerHTML=Object.keys(nm).length?'<b>'+t('holsIn')+'</b>'+Object.entries(nm).map(([n,c])=>`<span>${esc(n)} × ${c}</span>`).join(''):'';
+ $('tbody').innerHTML=recs.map((r,n)=>`<tr class="${r.cls}${n===recs.length-1?' last':''}"><td>${r.idx}</td><td>${fmt(r.iso)}</td><td>${r.wd}</td><td>${esc(r.type)}</td><td>${r.counted?t('yes'):t('no')}</td><td>${r.rem}</td></tr>`).join('');
 }
 
 function shiftDate(n){const d=parse($('startDate').value)||parse('2027-02-28');$('startDate').value=iso(addDays(d,n));calc()}
@@ -313,36 +379,47 @@ $('eid4').addEventListener('change',calc);
 $('autoList').addEventListener('change',e=>{const id=e.target.dataset.a;if(id){auto[id]=e.target.checked;calc()}});
 $('holList').addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&hols[t.dataset.i]){hols[t.dataset.i][t.dataset.k]=t.value;if(t.dataset.k==='d')renderHols(true);calc()}});
 $('holList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){hols.splice(+b.dataset.del,1);renderHols();calc()}});
-$('addHol').onclick=()=>{hols.push({d:$('startDate').value||iso(new Date()),n:'عطلة'});renderHols();calc();const r=$('holList').querySelectorAll('.hrow');r[r.length-1]?.scrollIntoView({block:'center'})};
-$('resetHol').onclick=()=>{hols=defHols();renderHols();calc();toast('تم مسح العطل الإضافية')};
+$('addHol').onclick=()=>{hols.push({d:$('startDate').value||iso(new Date()),n:t('holDef')});renderHols();calc();const r=$('holList').querySelectorAll('.hrow');r[r.length-1]?.scrollIntoView({block:'center'})};
+$('resetHol').onclick=()=>{hols=defHols();renderHols();calc();toast(t('tReset'))};
 
+function applyLang(l){
+ LANG=l; LI=LANGS.indexOf(l);
+ const h=document.documentElement; h.lang=l; h.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n)});
+ document.querySelectorAll('[data-i18n-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nA)));
+ $('credit').innerHTML=t('credit'); document.title=t('title'); $('lang').value=l;
+ try{localStorage.setItem('leave-lang',l)}catch(e){}
+ renderHols(true); calc();
+}
 $('csv').onclick=()=>{
  if(!recs.length)return;
  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
- const rows=['م,التاريخ,اليوم,النوع,محسوب,متبقي',...recs.map(r=>[r.idx,r.iso,r.wd,q(r.type),r.counted?'نعم':'لا',r.rem].join(','))];
+ const rows=[['thNo','thDate','thDay','thType','thCounted','thLeft'].map(k=>t(k)).join(','),...recs.map(r=>[r.idx,r.iso,r.wd,q(r.type),r.counted?t('yes'):t('no'),r.rem].join(','))];
  const u=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=u;a.download='leave.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
 };
 $('share').onclick=async()=>{
  if(!info)return;
- const text=`إجازتي من ${fmt(info.first)} إلى ${fmt(info.last)}${info.unp?` (منها ${info.unp} يوم بدون راتب)`:''}، وأول دوام يوم ${info.backWd} ${fmt(info.back)}.`;
+ const text=t('shareTxt',{f:fmt(info.first),l:fmt(info.last),u:info.unp?t('shareUnp',{n:info.unp}):'',w:info.backWd,b:fmt(info.back)});
  try{
-  if(navigator.share){await navigator.share({title:'حساب الإجازة',text});return}
-  await navigator.clipboard.writeText(text);toast('تم نسخ النتيجة');
- }catch(e){if(e&&e.name!=='AbortError')toast('تعذّرت المشاركة، انسخ النتيجة يدويًا')}
+  if(navigator.share){await navigator.share({title:t('shareTitle'),text});return}
+  await navigator.clipboard.writeText(text);toast(t('tCopied'));
+ }catch(e){if(e&&e.name!=='AbortError')toast(t('tShareFail'))}
 };
 function doPrint(){
  if(!info)return;
  const old=document.title;
- document.title='إجازة '+info.first+' إلى '+info.last;
+ document.title=t('docTitle',{f:info.first,l:info.last});
  const back=()=>{document.title=old;window.removeEventListener('afterprint',back)};
  window.addEventListener('afterprint',back);
  window.print();
 }
 $('print').onclick=doPrint;
-$('pdf').onclick=()=>{toast('في نافذة الطباعة اختر «حفظ كـ PDF»');setTimeout(doPrint,700)};
-
-load(); renderHols(true); calc();
+$('pdf').onclick=()=>{toast(t('tPdf'));setTimeout(doPrint,700)};
+$('lang').addEventListener('change',e=>applyLang(e.target.value));
+let L0=null;try{L0=localStorage.getItem('leave-lang')}catch(e){}
+if(!LANGS.includes(L0)){const nl=String(navigator.language||'ar').slice(0,2);L0=LANGS.includes(nl)?nl:'ar'}
+load(); applyLang(L0);
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
